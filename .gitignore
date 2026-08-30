@@ -1,0 +1,5 @@
+.env
+.venv
+*.mp3
+*.m4a
+.env

@@ -1,0 +1,342 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Divya Darshan | Spiritual E-Commerce</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Mukta:wght@300;400;500;600&family=Rozha+One&display=swap" rel="stylesheet">
+
+    <style>
+        /* Design System Tokens */
+        :root {
+            --color-primary: #B85C4B;     /* Muted Kumkum */
+            --color-secondary: #D9B75B;   /* Soft Haldi */
+            --color-tertiary: #758562;    /* Faded Tulsi */
+            --color-bg: #F8F6F0;          /* Sandalwood Cream */
+            --color-surface: #FFFFFF;     /* Bhasma White */
+            --color-text-main: #3A3532;   /* Dhup Charcoal */
+            --color-text-muted: #7A7571;  /* Faded Ash */
+            --color-border: #EBE5D9;      /* Darker Cream Border */
+
+            --font-heading: 'Rozha One', serif;
+            --font-body: 'Mukta', sans-serif;
+
+            --radius-btn: 4px;
+            --radius-card: 8px;
+            --shadow-card: 0 4px 12px rgba(58, 53, 50, 0.04);
+        }
+
+        /* Base Reset & Typography */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: var(--color-bg);
+            color: var(--color-text-main);
+            font-family: var(--font-body);
+            line-height: 1.6;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        h1, h2, h3, h4 {
+            font-family: var(--font-heading);
+            font-weight: 400;
+            margin-bottom: 1rem;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        /* Layout & Components */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        /* Navbar */
+        .navbar {
+            background-color: var(--color-surface);
+            border-bottom: 1px solid var(--color-border);
+            padding: 16px 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .nav-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-family: var(--font-heading);
+            font-size: 24px;
+            color: var(--color-primary);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 24px;
+            font-weight: 500;
+        }
+
+        .nav-links a:hover {
+            color: var(--color-primary);
+        }
+
+        /* Buttons */
+        .btn {
+            display: inline-block;
+            padding: 10px 24px;
+            border-radius: var(--radius-btn);
+            font-weight: 500;
+            text-align: center;
+            cursor: pointer;
+            transition: opacity 0.2s ease;
+            border: none;
+        }
+
+        .btn-primary {
+            background-color: var(--color-primary);
+            color: var(--color-surface);
+        }
+
+        .btn-primary:hover {
+            opacity: 0.9;
+        }
+
+        .btn-secondary {
+            background-color: var(--color-surface);
+            color: var(--color-text-main);
+            border: 1px solid var(--color-border);
+        }
+
+        /* Hero Section */
+        .hero {
+            padding: 80px 0;
+            text-align: center;
+        }
+
+        .hero h1 {
+            font-size: 48px;
+            color: var(--color-text-main);
+            max-width: 700px;
+            margin: 0 auto 16px auto;
+        }
+
+        .hero p {
+            color: var(--color-text-muted);
+            font-size: 18px;
+            max-width: 600px;
+            margin: 0 auto 32px auto;
+        }
+
+        /* Section Headings */
+        .section-title {
+            text-align: center;
+            font-size: 32px;
+            margin-bottom: 40px;
+        }
+
+        /* Grids for Categories & Products */
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+            gap: 24px;
+            margin-bottom: 80px;
+        }
+
+        /* Cards */
+        .card {
+            background-color: var(--color-surface);
+            border: 1px solid var(--color-border);
+            border-radius: var(--radius-card);
+            box-shadow: var(--shadow-card);
+            overflow: hidden;
+            transition: transform 0.2s ease;
+        }
+
+        .card:hover {
+            transform: translateY(-4px);
+        }
+
+        .card-img-placeholder {
+            width: 100%;
+            height: 200px;
+            background-color: var(--color-border);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--color-text-muted);
+            font-size: 14px;
+        }
+
+        .card-body {
+            padding: 20px;
+        }
+
+        .category-card {
+            text-align: center;
+        }
+
+        .category-card h3 {
+            margin-bottom: 0;
+            font-size: 20px;
+        }
+
+        .product-card h3 {
+            font-size: 18px;
+            margin-bottom: 8px;
+            font-family: var(--font-body);
+            font-weight: 600;
+        }
+
+        .product-price {
+            color: var(--color-primary);
+            font-weight: 600;
+            font-size: 18px;
+            margin-bottom: 16px;
+        }
+
+        /* Footer */
+        .footer {
+            background-color: var(--color-surface);
+            border-top: 1px solid var(--color-border);
+            padding: 40px 0;
+            text-align: center;
+            color: var(--color-text-muted);
+            margin-top: 40px;
+        }
+    </style>
+</head>
+<body>
+
+    <header class="navbar">
+        <div class="container nav-content">
+            <a href="#" class="logo">Divya Darshan</a>
+            <nav class="nav-links">
+                <a href="#">Puja Samagri</a>
+                <a href="#">Idols & Murtis</a>
+                <a href="#">Incense</a>
+                <a href="#">Books</a>
+            </nav>
+            <div>
+                <a href="#" class="btn btn-secondary">Cart (0)</a>
+            </div>
+        </div>
+    </header>
+
+    <main class="container">
+
+        <section class="hero">
+            <h1>Awaken Your Spiritual Journey</h1>
+            <p>Authentic, pure, and ethically sourced puja essentials to bring peace and prosperity to your sacred spaces.</p>
+            <a href="#" class="btn btn-primary">Shop All Essentials</a>
+        </section>
+
+        <h2 class="section-title">Sacred Offerings</h2>
+        <section class="grid">
+            <a href="#" class="card category-card">
+                <div class="card-img-placeholder" style="background-color: var(--color-border);">
+                    [ Haldi & Kumkum Image ]
+                </div>
+                <div class="card-body">
+                    <h3>Auspicious Powders</h3>
+                </div>
+            </a>
+            <a href="#" class="card category-card">
+                <div class="card-img-placeholder" style="background-color: var(--color-border);">
+                    [ Brass Diya Image ]
+                </div>
+                <div class="card-body">
+                    <h3>Diyas & Lamps</h3>
+                </div>
+            </a>
+            <a href="#" class="card category-card">
+                <div class="card-img-placeholder" style="background-color: var(--color-border);">
+                    [ Incense Sticks Image ]
+                </div>
+                <div class="card-body">
+                    <h3>Dhup & Agarbatti</h3>
+                </div>
+            </a>
+            <a href="#" class="card category-card">
+                <div class="card-img-placeholder" style="background-color: var(--color-border);">
+                    [ Rudraksha Mala Image ]
+                </div>
+                <div class="card-body">
+                    <h3>Malas & Beads</h3>
+                </div>
+            </a>
+        </section>
+
+        <h2 class="section-title">Handpicked for Your Daily Puja</h2>
+        <section class="grid">
+
+            <div class="card product-card">
+                <div class="card-img-placeholder">
+                    [ Product Image ]
+                </div>
+                <div class="card-body">
+                    <h3>Pure Mysore Sandalwood Paste</h3>
+                    <div class="product-price">₹ 450</div>
+                    <button class="btn btn-primary" style="width: 100%;">Add to Cart</button>
+                </div>
+            </div>
+
+            <div class="card product-card">
+                <div class="card-img-placeholder">
+                    [ Product Image ]
+                </div>
+                <div class="card-body">
+                    <h3>Handcrafted Brass Aarti Diya</h3>
+                    <div class="product-price">₹ 850</div>
+                    <button class="btn btn-primary" style="width: 100%;">Add to Cart</button>
+                </div>
+            </div>
+
+            <div class="card product-card">
+                <div class="card-img-placeholder">
+                    [ Product Image ]
+                </div>
+                <div class="card-body">
+                    <h3>Organic Tulsi Japa Mala</h3>
+                    <div class="product-price">₹ 320</div>
+                    <button class="btn btn-primary" style="width: 100%;">Add to Cart</button>
+                </div>
+            </div>
+
+            <div class="card product-card">
+                <div class="card-img-placeholder">
+                    [ Product Image ]
+                </div>
+                <div class="card-body">
+                    <h3>Premium Sambrani Dhoop Cups</h3>
+                    <div class="product-price">₹ 210</div>
+                    <button class="btn btn-primary" style="width: 100%;">Add to Cart</button>
+                </div>
+            </div>
+
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2026 Divya Darshan Spiritual Store. May peace be with you.</p>
+        </div>
+    </footer>
+
+</body>
+</html>
+
